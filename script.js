@@ -30,105 +30,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
     
-    // ===== DOWNLOAD BUTTON HANDLING =====
-    const downloadButtons = document.querySelectorAll('#app-store-btn, #main-download-btn');
-    
-    downloadButtons.forEach(button => {
-        button.addEventListener('click', function(e) {
-            e.preventDefault();
-            
-            // Replace this URL with your actual App Store URL when available
-            const appStoreURL = '#'; // Will be: 'https://apps.apple.com/app/dualscribe/idXXXXXXXXX'
-            
-            // For now, show a message that the app is coming soon
-            showComingSoonMessage();
-            
-            // When you have the App Store URL, replace the above line with:
-            // window.open(appStoreURL, '_blank');
-        });
-    });
-    
-    // ===== COMING SOON MESSAGE =====
-    function showComingSoonMessage() {
-        // Create and show a simple modal/alert
-        const message = 'DualScribe is currently under review by Apple. We\'ll update this page with the download link as soon as it\'s approved!';
-        
-        // Create modal elements
-        const modal = document.createElement('div');
-        modal.style.cssText = `
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10000;
-            padding: 1rem;
-        `;
-        
-        const modalContent = document.createElement('div');
-        modalContent.style.cssText = `
-            background: white;
-            padding: 2rem;
-            border-radius: 12px;
-            max-width: 500px;
-            text-align: center;
-            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-        `;
-        
-        const modalText = document.createElement('p');
-        modalText.textContent = message;
-        modalText.style.cssText = `
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-            color: #333;
-        `;
-        
-        const closeButton = document.createElement('button');
-        closeButton.textContent = 'Got it!';
-        closeButton.style.cssText = `
-            background: #007AFF;
-            color: white;
-            border: none;
-            padding: 0.75rem 2rem;
-            border-radius: 8px;
-            font-size: 1rem;
-            cursor: pointer;
-            transition: background 0.3s ease;
-        `;
-        
-        closeButton.addEventListener('click', function() {
-            document.body.removeChild(modal);
-        });
-        
-        closeButton.addEventListener('mouseover', function() {
-            this.style.background = '#0056CC';
-        });
-        
-        closeButton.addEventListener('mouseout', function() {
-            this.style.background = '#007AFF';
-        });
-        
-        // Close modal when clicking outside
-        modal.addEventListener('click', function(e) {
-            if (e.target === modal) {
-                document.body.removeChild(modal);
-            }
-        });
-        
-        // Assemble modal
-        modalContent.appendChild(modalText);
-        modalContent.appendChild(closeButton);
-        modal.appendChild(modalContent);
-        document.body.appendChild(modal);
-        
-        // Focus the close button for accessibility
-        closeButton.focus();
-    }
-    
     // ===== NAVBAR SCROLL EFFECT =====
     let lastScrollTop = 0;
     const navbar = document.querySelector('.nav');
@@ -188,28 +89,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // ===== CONSOLE MESSAGE =====
     console.log('🎙️ DualScribe website loaded successfully!');
-    console.log('Professional speech-to-text transcription coming soon to the App Store.');
 });
 
 // ===== UTILITY FUNCTIONS =====
-
-// Function to update download links when App Store URL is available
-function updateDownloadLinks(appStoreURL) {
-    const downloadButtons = document.querySelectorAll('#app-store-btn, #main-download-btn');
-    
-    downloadButtons.forEach(button => {
-        button.href = appStoreURL;
-        button.onclick = null; // Remove the coming soon handler
-    });
-    
-    // Update download notes
-    const downloadNotes = document.querySelectorAll('.download-note');
-    downloadNotes.forEach(note => {
-        note.textContent = 'Available now on the App Store';
-    });
-    
-    console.log('Download links updated with App Store URL:', appStoreURL);
-}
 
 // Function to add smooth reveal animations to elements
 function addRevealAnimation(selector, delay = 0) {
@@ -230,7 +112,6 @@ function addRevealAnimation(selector, delay = 0) {
 // Export functions for potential future use
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
-        updateDownloadLinks,
         addRevealAnimation
     };
 }
